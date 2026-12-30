@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aquarium — DAA Algorithm Visualizer</title>
+  <link rel="stylesheet" href="Styles.css" />
+</head>
+<body>
+
+  <header>
+    <h1>AQUARIUM</h1>
+    <p>Design & Analysis of Algorithms — Backtracking vs. Branch & Bound Visualizer</p>
+  </header>
+
+  <!-- HOME GALLERY VIEW -->
+  <section id="home-view">
+    <h2 class="section-heading">Solvable</h2>
+    <div id="solvable-gallery" class="puzzle-grid"></div>
+
+    <h2 class="section-heading" style="margin-top: 32px;">Unsolvable</h2>
+    <div id="unsolvable-gallery" class="puzzle-grid"></div>
+  </section>
+
+
+  <!-- GAMEPLAY & SOLVER VIEW -->
+  <section id="game-view">
+    <div class="mode-switch">
+      <button id="btn-user-mode" class="mode-btn active" onclick="setMode('user')">User Mode</button>
+      <button id="btn-comp-mode" class="mode-btn" onclick="setMode('computer')">Computer Mode</button>
+    </div>
+
+    <div class="workspace">
+      <!-- LEFT: BOARD & USER CONTROLS -->
+      <div class="board-panel">
+        <div class="board-header-info">
+          <h2 id="puzzle-title">#Puzzle 1</h2>
+          <span id="puzzle-tag" class="badge">3 × 3 Baseline</span>
+        </div>
+
+        <div id="grid-wrapper" class="grid-wrapper"></div>
+        <div id="status-banner" class="status-banner"></div>
+
+        <!-- Visible only in User Mode -->
+        <div id="user-controls" class="user-controls">
+          <button class="btn success" onclick="checkUserSolution()">Check Solution</button>
+          <button class="btn danger" onclick="resetBoard()">Reset</button>
+          <button class="btn" onclick="goHome()">New Puzzle</button>
+        </div>
+
+        <!-- Visible only in Computer Mode -->
+        <div id="comp-nav-controls" class="user-controls" style="display: none;">
+          <button class="btn danger" onclick="resetBoard()">Clear Grid</button>
+          <button class="btn" onclick="goHome()">New Puzzle</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: COMPUTER MODE ALGORITHMS & EXPLANATION -->
+      <aside id="computer-panel" class="computer-panel">
+        <div class="algo-list">
+          <button id="algo-bt1" class="algo-btn active" onclick="selectAlgo('bt1')">
+            <strong>Backtracking 1</strong>
+            <small>Bottom-Up Row Segments</small>
+          </button>
+          <button id="algo-bt2" class="algo-btn" onclick="selectAlgo('bt2')">
+            <strong>Backtracking 2</strong>
+            <small>Bottom-Up Tank Water</small>
+          </button>
+          <button id="algo-bb1" class="algo-btn" onclick="selectAlgo('bb1')">
+            <strong>Branch & Bound 1</strong>
+            <small>Best-First Priority Queue</small>
+          </button>
+          <button id="algo-bb2" class="algo-btn" onclick="selectAlgo('bb2')">
+            <strong>Branch & Bound 2</strong>
+            <small>Depth-First Reachability Bound</small>
+          </button>
+        </div>
+
+        <div class="playback-bar">
+          <div class="playback-buttons">
+            <button id="btn-run" class="btn primary" onclick="startOrTogglePlay()">▶ Solve</button>
+            <button class="btn" onclick="stepForward()">Step ⏭</button>
+            <button class="btn" onclick="openCompareModal()">Compare</button>
+          </div>
+          <div class="speed-row">
+            <span>Speed:</span>
+            <input id="speed-slider" type="range" min="1" max="100" value="60" />
+            <span id="speed-label">Normal</span>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="stat-nodes" class="val">0</div>
+            <div class="lbl">Nodes / Steps</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-prunes" class="val">0</div>
+            <div class="lbl">Prunes / Backtracks</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-time" class="val">0.00 ms</div>
+            <div class="lbl">Compute Time</div>
+          </div>
+        </div>
+
+        <div class="explanation-box">
+          <h4>Step-by-Step Trace & Formula</h4>
+          <p id="explanation-text" class="explanation-text">
+            Select an algorithm and click Solve or Step to trace how water fills bottom-to-top.
+          </p>
+          <div id="formula-box" class="formula-box">
+            Row-Centric BT: Row Clue = Σ |Segᵢ| &amp; !tankStopped[id]
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- COMPARISON MODAL -->
+  <div id="compare-modal" class="modal-backdrop">
+    <div class="modal">
+      <h3>Algorithm Performance Comparison — <span id="compare-puzzle-name"></span></h3>
+      <table>
+        <thead>
+          <tr>
+            <th>Algorithm</th>
+            <th>Status</th>
+            <th>Nodes / States</th>
+            <th>Prunes / Backtracks</th>
+            <th>Time (ms)</th>
+          </tr>
+        </thead>
+        <tbody id="compare-tbody"></tbody>
+      </table>
+      <button class="btn primary" onclick="closeCompareModal()">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
